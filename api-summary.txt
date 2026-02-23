@@ -1,0 +1,193 @@
+API ENDPOINTS SUMMARY
+=====================
+
+HEALTH CHECK
+------------
+1. Health Check
+   Path: GET /healthCheck
+   Request Type: HealthCheckRequest
+   Response Types: HealthCheckSuccessResponse | HealthCheckErrorResponse
+
+CATEGORY MODULE
+---------------
+2. Create Category
+   Path: POST /category (inferred)
+   Request Type: CreateCategoryRequest
+   Request Body: CreateCategoryRequestBody
+   Response Types: CreateCategorySuccessResponse | CreateCategoryErrorResponse
+
+3. List Categories
+   Path: GET /category (inferred)
+   Request Type: ListCategoriesRequest
+   Query Params: ListCategoriesRequestQuery (search?, isActive?, page?, limit?)
+   Response Types: ListCategoriesSuccessResponse | ListCategoriesErrorResponse
+
+4. Get Category By ID
+   Path: GET /category/:id (inferred)
+   Request Type: GetCategoryByIdRequest
+   Path Params: GetCategoryByIdRequestParams (id)
+   Response Types: GetCategoryByIdSuccessResponse | GetCategoryByIdErrorResponse
+
+5. Update Category
+   Path: PATCH /category/:id (inferred)
+   Request Type: UpdateCategoryRequest
+   Path Params: UpdateCategoryRequestParams (id)
+   Request Body: UpdateCategoryRequestBody
+   Response Types: UpdateCategorySuccessResponse | UpdateCategoryErrorResponse
+
+6. Remove Category
+   Path: DELETE /category/:id (inferred)
+   Request Type: RemoveCategoryRequest
+   Path Params: RemoveCategoryRequestParams (id)
+   Response Types: RemoveCategorySuccessResponse | RemoveCategoryErrorResponse
+
+COMPONENTS MODULE
+-----------------
+7. List Components
+   Path: GET /components (inferred)
+   Request Type: ListComponentsRequest
+   Query Params: ListComponentsRequestQuery (q?, category?, type?, page?, limit?, sortField?, sortOrder?)
+   Response Types: ListComponentsSuccessResponse | ListComponentsErrorResponse
+
+8. Create Component
+   Path: POST /components/create
+   Request Type: CreateComponentRequest
+   Request Body: CreateComponentRequestBody (name, type, categoryId)
+   Response Types: CreateComponentSuccessResponse | CreateComponentErrorResponse
+   Description: Creates a new component with the specified name, type, and category association.
+
+9. Update Component Node
+   Path: PATCH /components/:componentId/node (inferred)
+   Request Type: UpdateComponentNodeRequest
+   Path Params: UpdateComponentNodeRequestParams (componentId)
+   Request Body: UpdateComponentNodeRequestBody
+   Response Types: UpdateComponentNodeSuccessResponse | UpdateComponentNodeErrorResponse
+
+10. Update Component
+    Path: PATCH /components/:componentId (inferred)
+    Request Type: UpdateComponentRequest
+    Path Params: UpdateComponentRequestParams (componentId)
+    Request Body: UpdateComponentRequestBody
+    Response Types: UpdateComponentSuccessResponse | UpdateComponentErrorResponse
+
+11. Get Component By ID
+    Path: GET /components/:componentId (inferred)
+    Request Type: GetComponentByIdRequest
+    Path Params: GetComponentByIdRequestParams (componentId)
+    Response Types: GetComponentByIdSuccessResponse | GetComponentByIdErrorResponse
+
+DESIGN SYSTEM MODULE
+--------------------
+12. Get Design System Presets
+    Path: GET /designsystem/presets
+    Request Type: GetDesignSystemPresetsRequest
+    Response Types: GetDesignSystemPresetsSuccessResponse | GetDesignSystemPresetsErrorResponse
+
+13. Update Design System
+    Path: PATCH /designsystem/:projectId (inferred)
+    Request Type: UpdateDesignSystemRequest
+    Path Params: UpdateDesignSystemRequestParams (projectId)
+    Request Body: UpdateDesignSystemRequestBody
+    Response Types: UpdateDesignSystemSuccessResponse | UpdateDesignSystemErrorResponse
+
+MEDIA MODULE
+------------
+14. List Media
+    Path: GET /media/:projectId
+    Request Type: ListMediaRequest
+    Path Params: ListMediaRequestParams (projectId)
+    Query Params: ListMediaRequestQuery (page?, limit?, mediaType?)
+    Response Types: ListMediaSuccessResponse | ListMediaErrorResponse
+    Description: Retrieves all media items for a specific project. Filters by projectId and optionally by mediaType.
+
+15. Upload Media
+    Path: POST /media (inferred)
+    Request Type: UploadMediaRequest
+    Request Body: UploadMediaRequestBody
+    Request File: UploadMediaFile
+    Response Types: UploadMediaSuccessResponse | UploadMediaErrorResponse
+
+PROJECTS MODULE
+---------------
+16. List Projects
+    Path: GET /projects (inferred)
+    Request Type: ListProjectsRequest
+    Query Params: ListProjectsRequestQuery (page?, limit?, search?)
+    Response Types: ListProjectsSuccessResponse | ListProjectsErrorResponse
+
+17. Get Project By ID
+    Path: GET /projects/:projectId
+    Request Type: GetProjectByIdRequest
+    Path Params: GetProjectByIdRequestParams (projectId)
+    Response Types: GetProjectByIdSuccessResponse | GetProjectByIdErrorResponse
+    Description: Retrieves a single project by its ID. Returns the complete project record.
+
+18. Create Project
+    Path: POST /projects (inferred)
+    Request Type: CreateProjectRequest
+    Request Body: CreateProjectRequestBody
+    Response Types: CreateProjectSuccessResponse | CreateProjectErrorResponse
+
+19. Get Project Pages
+    Path: GET /projects/:projectId/pages (inferred)
+    Request Type: GetProjectPagesRequest
+    Path Params: GetProjectPagesRequestParams (projectId)
+    Query Params: GetProjectPagesRequestQuery (includePageData?)
+    Response Types: GetProjectPagesSuccessResponse | GetProjectPagesErrorResponse
+
+20. Create Page
+    Path: POST /projects/:projectId/pages (inferred)
+    Request Type: CreatePageRequest
+    Path Params: CreatePageRequestParams (projectId)
+    Request Body: CreatePageRequestBody
+    Response Types: CreatePageSuccessResponse | CreatePageErrorResponse
+
+21. Update Page
+    Path: PUT /projects/:projectId/pages/:pageId
+    Request Type: UpdatePageRequest
+    Path Params: UpdatePageRequestParams (projectId, pageId)
+    Request Body: UpdatePageRequestBody (title?, description?, slug?)
+    Response Types: UpdatePageSuccessResponse | UpdatePageErrorResponse
+    Description: Updates page details including title, description, and slug. All fields are optional.
+                 Validates that the slug doesn't conflict with other pages in the same project.
+
+22. Update Breakpoints
+    Path: PATCH /projects/:projectId/breakpoints (inferred)
+    Request Type: UpdateBreakpointsRequest
+    Path Params: UpdateBreakpointsRequestParams (projectId)
+    Request Body: UpdateBreakpointsRequestBody
+    Response Types: UpdateBreakpointsSuccessResponse | UpdateBreakpointsErrorResponse
+
+23. Save Page Node
+    Path: PATCH /projects/:projectId/pages/:pageId/node (inferred)
+    Request Type: SavePageNodeRequest
+    Path Params: SavePageNodeRequestParams (projectId, pageId)
+    Request Body: SavePageNodeRequestBody
+    Response Types: SavePageNodeSuccessResponse | SavePageNodeErrorResponse
+
+24. Update Plugins
+    Path: PATCH /projects/:projectId/plugins (inferred)
+    Request Type: UpdatePluginsRequest
+    Path Params: UpdatePluginsRequestParams (projectId)
+    Request Body: UpdatePluginsRequestBody
+    Response Types: UpdatePluginsSuccessResponse | UpdatePluginsErrorResponse
+
+25. Toggle Project Template
+    Path: POST /projects/:projectId/template (inferred)
+    Request Type: ToggleProjectTemplateRequest
+    Path Params: ToggleProjectTemplateRequestParams (projectId)
+    Request Body: ToggleProjectTemplateRequestBody
+    Response Types: ToggleProjectTemplateSuccessResponse | ToggleProjectTemplateErrorResponse
+
+SUMMARY STATISTICS
+------------------
+Total Endpoints: 25
+- Health Check: 1
+- Category Module: 6
+- Components Module: 5
+- Design System Module: 2
+- Media Module: 2
+- Projects Module: 9
+
+Note: Paths marked as "(inferred)" are derived from the request type naming conventions 
+and module organization. Actual paths should be verified against the controller implementations.
