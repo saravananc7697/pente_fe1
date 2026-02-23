@@ -3,12 +3,12 @@ name: Build and Deploy to S3
 on:
   push:
     branches:
-      - dev   # or dev (change if needed)
+      - main   # or dev (change if needed)
 
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
-    environment: dev
+    environment: main
 
     steps:
       # 1️⃣ Checkout code
